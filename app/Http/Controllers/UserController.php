@@ -332,6 +332,10 @@ class UserController extends Controller
         $file = $request->file('file');
         // $employment_image -> image = $request -> image;
         if($file){
+            $allowed = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'txt'];
+            if (!in_array(strtolower($file->getClientOriginalExtension()), $allowed, true)) {
+                abort(422);
+            }
             // $file = $request->file('file');
             $fileName = $file->getClientOriginalName();
             $fileSize = $file->getClientSize();
